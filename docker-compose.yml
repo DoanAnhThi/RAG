@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # RAG Backend API
+  backend:
+    build: ./backend
+    container_name: rag_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT:-us-east-1}
+      - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME:-rag-docs}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:3001
+    volumes:
+      - ./data:/app/data:ro  # Read-only mount for data
+    networks:
+      - rag_network
+    restart: unless-stopped
+
+  # React Frontend (for development)
+  frontend:
+    build: ./frontend
+    container_name: rag_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    networks:
+      - rag_network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  rag_network:
+    driver: bridge

@@ -1,0 +1,51 @@
+# Azure Container Apps deployment configuration
+# Deploy with: az containerapp up --resource-group <rg> --name rag-backend --source .
+
+location: eastus
+tags:
+  environment: production
+  project: rag-assistant
+
+properties:
+  managedEnvironmentId: /subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.App/managedEnvironments/<environment-name>
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: true
+      targetPort: 5000
+      transport: http
+      allowInsecure: false
+    secrets:
+      - name: pinecone-api-key
+        value: <your-pinecone-api-key>
+      - name: openai-api-key
+        value: <your-openai-api-key>
+    registries: []
+  template:
+    containers:
+      - image: rag-backend:latest
+        name: rag-backend
+        env:
+          - name: PINECONE_API_KEY
+            secretRef: pinecone-api-key
+          - name: PINECONE_ENVIRONMENT
+            value: us-east-1
+          - name: PINECONE_INDEX_NAME
+            value: rag-docs
+          - name: OPENAI_API_KEY
+            secretRef: openai-api-key
+          - name: FLASK_ENV
+            value: production
+          - name: CORS_ORIGINS
+            value: https://<your-frontend>.azurestaticapps.net
+        resources:
+          cpu: 0.5
+          memory: 1Gi
+    scale:
+      minReplicas: 1
+      maxReplicas: 10
+      rules:
+        - name: http-scaling
+          http:
+            metadata:
+              concurrentRequests: "10"

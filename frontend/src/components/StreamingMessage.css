@@ -1,0 +1,46 @@
+.streaming-message {
+  margin-bottom: 4px;
+}
+
+.streaming-message .message-text {
+  background: #e9ecef;
+  color: #333;
+  border-bottom-left-radius: 4px;
+  position: relative;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background-color: #28a745;
+  margin-left: 1px;
+  vertical-align: baseline;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.cursor.visible {
+  opacity: 1;
+}
+
+.streaming-message .message-timestamp {
+  font-size: 11px;
+  color: #28a745;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Typing animation effect */
+.streaming-message .message-text {
+  animation: typing 0.1s step-end;
+}
+
+@keyframes typing {
+  from {
+    border-right: 2px solid #28a745;
+  }
+  to {
+    border-right: 2px solid transparent;
+  }
+}

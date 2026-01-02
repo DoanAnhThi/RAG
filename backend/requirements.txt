@@ -1,0 +1,31 @@
+# Flask web framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Production server
+gunicorn>=21.0.0
+
+# Pinecone vector database
+pinecone-client>=3.0.0
+
+# OpenAI API
+openai>=1.0.0
+
+# LangChain ecosystem
+langchain>=0.1.0
+langchain-community>=0.0.10
+
+# Document processing
+pypdf>=3.0.0
+unstructured>=0.10.0
+python-docx>=1.1.0
+
+# Text processing and embeddings
+sentence-transformers>=2.2.0
+
+# Text splitting
+langchain-text-splitters>=0.0.1
+
+# Utilities
+python-dotenv>=1.0.0
+werkzeug>=3.0.0
